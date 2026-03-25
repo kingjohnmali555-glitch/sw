@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Work - Making Change Together</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #d97706;
+            --secondary: #059669;
+            --accent: #7c3aed;
+            --light-bg: #fef3c7;
+            --dark-text: #1f2937;
+            --soft-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            --warm-cream: #fffbf0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            color: var(--dark-text);
+            background: linear-gradient(135deg, var(--warm-cream) 0%, #f3e8ff 100%);
+            overflow-x: hidden;
+        }
+
+        /* Header Section */
+        header {
+            position: relative;
+            padding: 60px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 0;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            z-index: 0;
+        }
+
+        header > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: -1px;
+            animation: slideDownFade 0.8s ease-out;
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            font-style: italic;
+            opacity: 0.95;
+            margin-bottom: 30px;
+            animation: slideUpFade 0.8s ease-out 0.2s both;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(31, 41, 55, 0.95);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--soft-shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Main Container */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* Section Styles */
+        section {
+            margin-bottom: 80px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        section h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 5px;
+            background: var(--secondary);
+            border-radius: 3px;
+        }
+
+        section p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: var(--dark-text);
+        }
+
+        /* What is Social Work */
+        .what-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--soft-shadow);
+            border-left: 6px solid var(--primary);
+        }
+
+        /* Impact Cards - More Creative Interactive Design */
+        .impact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+            perspective: 1000px;
+        }
+
+        .impact-trigger-card {
+            position: relative;
+            height: 200px;
+            cursor: pointer;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        .impact-trigger-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .impact-card-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .impact-trigger-card:nth-child(2) .impact-card-front {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+        }
+
+        .impact-trigger-card:nth-child(3) .impact-card-front {
+            background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+        }
+
+        .impact-trigger-card:nth-child(4) .impact-card-front {
+            background: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
+        }
+
+        .impact-trigger-card:nth-child(5) .impact-card-front {
+            background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+        }
+
+        .impact-trigger-card:nth-child(6) .impact-card-front {
+            background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+        }
+
+        .impact-card-emoji {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        .impact-card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: -0.5px;
+        }
+
+        .impact-trigger-card:hover .impact-card-title {
+            transform: scale(1.1);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* Impact Popup Modal */
+        .impact-modal {
+            display: none;
+            position: fixed;
+            z-index: 1500;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            animation: fadeIn 0.3s ease;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .impact-modal.show {
+            display: flex;
+        }
+
+        .impact-modal-content {
+            background: white;
+            padding: 50px;
+            border-radius: 25px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 100px rgba(0, 0, 0, 0.3);
+            animation: popInScale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            border-top: 8px solid transparent;
+        }
+
+        .impact-trigger-card:nth-child(1) ~ .impact-modal .impact-modal-content {
+            border-top-color: var(--primary);
+        }
+
+        .impact-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            gap: 20px;
+        }
+
+        .impact-modal-title {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .impact-modal-emoji {
+            font-size: 4rem;
+            line-height: 1;
+        }
+
+        .impact-modal-title h2 {
+            color: var(--primary);
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        .close-impact-btn {
+            background: none;
+            border: none;
+            font-size: 2.5rem;
+            color: var(--dark-text);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 0;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--light-bg);
+            flex-shrink: 0;
+        }
+
+        .close-impact-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .impact-modal-content p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--dark-text);
+            margin-bottom: 20px;
+        }
+
+        .impact-modal-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .impact-stats {
+            background: linear-gradient(135deg, var(--light-bg) 0%, #f3e8ff 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border-left: 5px solid var(--secondary);
+        }
+
+        .impact-stats h3 {
+            color: var(--secondary);
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .impact-stats ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .impact-stats li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: var(--dark-text);
+        }
+
+        .impact-stats li::before {
+            content: '★';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        @keyframes popInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.7) translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .impact-modal::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .impact-modal::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .impact-modal::-webkit-scrollbar-thumb {
+            background: var(--secondary);
+            border-radius: 4px;
+        }
+
+        .impact-modal::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        /* QR Code Section */
+        .qr-section {
+            background: linear-gradient(135deg, #fef3c7 0%, #f3e8ff 100%);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: var(--soft-shadow);
+            text-align: center;
+        }
+
+        .qr-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .qr-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .qr-input-group {
+            text-align: left;
+        }
+
+        .qr-input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark-text);
+            font-size: 1.1rem;
+        }
+
+        .qr-input-group input,
+        .qr-input-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--secondary);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Georgia', serif;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .qr-input-group input:focus,
+        .qr-input-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.1);
+        }
+
+        .qr-input-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .btn-generate {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(217, 119, 6, 0.3);
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(217, 119, 6, 0.4);
+        }
+
+        .btn-generate:active {
+            transform: translateY(-1px);
+        }
+
+        #qr-result {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--soft-shadow);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #qr-result.show {
+            display: flex;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        #qr-result canvas {
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 3px solid var(--secondary);
+            padding: 15px;
+            background: white;
+        }
+
+        .btn-download {
+            background: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .btn-download:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+
+        /* Why Social Work */
+        .why-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .why-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .why-content p {
+            margin-bottom: 15px;
+        }
+
+        .why-list {
+            background: var(--light-bg);
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .why-list ul {
+            list-style: none;
+        }
+
+        .why-list li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 1.05rem;
+        }
+
+        .why-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        /* Call to Action */
+        .cta-section {
+            background: linear-gradient(135deg, var(--accent) 0%, #6366f1 100%);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(124, 58, 237, 0.3);
+        }
+
+        .cta-section h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .cta-section h2::after {
+            background: white;
+        }
+
+        .btn-cta {
+            background: white;
+            color: var(--accent);
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            display: inline-block;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Animations */
+        @keyframes slideDownFade {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUpFade {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Modal Popup Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 80px rgba(0, 0, 0, 0.3);
+            animation: slideUpFade 0.4s ease;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 15px;
+        }
+
+        .modal-header h2 {
+            color: var(--primary);
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--dark-text);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--light-bg);
+        }
+
+        .close-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .role-item {
+            background: linear-gradient(135deg, var(--light-bg) 0%, #f3e8ff 100%);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid var(--secondary);
+            transition: all 0.3s ease;
+        }
+
+        .role-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left-color: var(--primary);
+        }
+
+        .role-item h3 {
+            color: var(--accent);
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .role-item p {
+            margin: 0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--dark-text);
+        }
+
+        .role-emoji {
+            font-size: 1.8rem;
+            margin-right: 8px;
+        }
+
+        .btn-learn-roles {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(5, 150, 105, 0.3);
+        }
+
+        .btn-learn-roles:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(5, 150, 105, 0.4);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .modal::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .modal::-webkit-scrollbar-thumb {
+            background: var(--secondary);
+            border-radius: 4px;
+        }
+
+        .modal::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-text);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 80px;
+        }
+
+        footer p {
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .tagline {
+                font-size: 1.2rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            nav a {
+                font-size: 0.9rem;
+            }
+
+            .qr-section {
+                padding: 30px 20px;
+            }
+
+            main {
+                padding: 40px 20px;
+            }
+
+            section {
+                margin-bottom: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#what">What is Social Work?</a></li>
+            <li><a href="#impact">Impact</a></li>
+            <li><a href="#why">Why It Matters</a></li>
+            <li><button class="btn-learn-roles" onclick="openRolesModal()">Roles in Society</button></li>
+            <li><a href="#qr">Generate QR Code</a></li>
+        </ul>
+    </nav>
+
+    <!-- Social Work Roles Modal -->
+    <div id="rolesModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Social Work Roles in Society</h2>
+                <button class="close-btn" onclick="closeRolesModal()">&times;</button>
+            </div>
+            
+            <p style="font-size: 1.1rem; color: var(--dark-text); margin-bottom: 25px;">
+                Social workers serve in diverse roles across multiple sectors, addressing various societal challenges and improving the lives of individuals, families, and communities. Here are the key roles social workers play in our society:
+            </p>
+
+            <div class="roles-grid">
+                <div class="role-item">
+                    <h3><span class="role-emoji">👶</span>Child Welfare Specialist</h3>
+                    <p>Protects children from abuse and neglect, works with families to keep children safe, manages foster care and adoption services, and ensures child protection and wellbeing.</p>
+                </div>
+
+                <div class="role-item">
+                    <h3><span class="role-emoji">🏥</span>Clinical Social Worker</h3>
+                    <p>Provides mental health counseling and therapy, treats trauma and PTSD, manages substance abuse disorders, and supports emotional and psychological healing in clinical settings.</p>
+                </div>
+
+                <div class="role-item">
+                    <h3><span class="role-emoji">🏫</span>School Social Worker</h3>
+                    <p>Supports student wellbeing and academic success, addresses bullying and behavioral issues, connects families to resources, and promotes safe school environments.</p>
+                </div>
+
+                <div class="role-item">
+                    <h3><span class="role-emoji">👵</span>Gerontological Social Worker</h3>
+                    <p>Supports elderly individuals and their families, manages long-term care planning, advocates for senior rights, and ensures quality of life for aging populations.</p>
+                </div>
+
+                <div class="role-item">
+                    <h3><span class="role-emoji">⚖️</span>Forensic Social Worker</h3>
+                    <p>Works within criminal justice system, prepares court reports, supports victims and offenders, and advocates for fairness and rehabilitation in legal processes.</p>
+                </div>
+
+                <div class="role-item">
+                    <h3><span class="role-emoji">💼</span>Community Organizer</h3>
+                    <p>Mobilizes communities for social change, advocates for policy reforms, builds coalitions, and empowers grassroots movements to address systemic issues.</p>
+                </div>
+
+                <div class="role-item">
+                    <h3><span class="role-emoji">🏥</span>Medical Social Worker</h3>
+                    <p>Works in hospitals and healthcare settings, helps patients navigate health challenges, coordinates care, and supports families through medical crises.</p>
+                </div>
+
+                <div class="role-item">
+                    <h3><span class="role-emoji">🏘️</span>Community Development Worker</h3>
+                    <p>Addresses poverty and inequality, develops community programs, connects people to resources, and builds stronger neighborhoods and local economies.</p>
+                </div>
+
+                <div class="role-item">
+                    <h3><span class="role-emoji">🤝</span>Family Therapist</h3>
+                    <p>Strengthens family relationships, resolves conflicts, addresses domestic issues, and promotes healthy communication and bonding within families.</p>
+                </div>
+
+                <div class="role-item">
+                    <h3><span class="role-emoji">📋</span>Case Manager</h3>
+                    <p>Coordinates services for vulnerable populations, connects clients with resources, monitors progress, and advocates for client needs and rights.</p>
+                </div>
+
+                <div class="role-item">
+                    <h3><span class="role-emoji">✊</span>Advocacy & Policy Worker</h3>
+                    <p>Influences legislation and policy, advocates for marginalized groups, works to change systems and institutions to create social justice.</p>
+                </div>
+
+                <div class="role-item">
+                    <h3><span class="role-emoji">🎓</span>Social Work Educator</h3>
+                    <p>Teaches and trains future social workers, advances the profession through research and scholarship, and shapes the next generation of change-makers.</p>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, var(--light-bg) 0%, #f3e8ff 100%); padding: 20px; border-radius: 12px; margin-top: 30px; border-left: 5px solid var(--primary);">
+                <h3 style="color: var(--primary); margin-top: 0;">Common Themes Across All Roles:</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 10px;"><strong>✓ Empowerment:</strong> Helping people discover their strengths and potential</li>
+                    <li style="margin-bottom: 10px;"><strong>✓ Advocacy:</strong> Speaking up for those who cannot speak for themselves</li>
+                    <li style="margin-bottom: 10px;"><strong>✓ Social Justice:</strong> Working to create fair and equitable systems</li>
+                    <li style="margin-bottom: 10px;"><strong>✓ Evidence-Based Practice:</strong> Using research and proven methods</li>
+                    <li><strong>✓ Ethical Service:</strong> Maintaining highest standards of professionalism and integrity</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <h1>Social Work</h1>
+        <p class="tagline">Empowering Communities, Transforming Lives</p>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- What is Social Work Section -->
+        <section id="what">
+            <h2>What is Social Work?</h2>
+            <div class="what-section">
+                <p>
+                    Social work is a profession dedicated to helping individuals, families, and communities overcome challenges and achieve their full potential. Social workers combine their passion for social justice with evidence-based practices to address poverty, inequality, and social issues.
+                </p>
+                <p>
+                    Whether working in schools, hospitals, child welfare, mental health, or community development, social workers are change-makers who listen, advocate, and support those facing life's toughest moments.
+                </p>
+                <p>
+                    With an emphasis on empowerment and dignity, social workers believe in the strength of every person and work tirelessly to create systems that support human growth and resilience.
+                </p>
+            </div>
+        </section>
+
+        <!-- Impact Section -->
+        <section id="impact">
+            <h2>Real Impact</h2>
+            <div class="impact-container">
+                <div class="impact-trigger-card" onclick="openImpactModal(0)">
+                    <div class="impact-card-front">
+                        <div class="impact-card-emoji">🌱</div>
+                        <h3 class="impact-card-title">Empowerment</h3>
+                    </div>
+                </div>
+
+                <div class="impact-trigger-card" onclick="openImpactModal(1)">
+                    <div class="impact-card-front">
+                        <div class="impact-card-emoji">🤝</div>
+                        <h3 class="impact-card-title">Advocacy</h3>
+                    </div>
+                </div>
+
+                <div class="impact-trigger-card" onclick="openImpactModal(2)">
+                    <div class="impact-card-front">
+                        <div class="impact-card-emoji">💪</div>
+                        <h3 class="impact-card-title">Resilience</h3>
+                    </div>
+                </div>
+
+                <div class="impact-trigger-card" onclick="openImpactModal(3)">
+                    <div class="impact-card-front">
+                        <div class="impact-card-emoji">🌍</div>
+                        <h3 class="impact-card-title">Justice</h3>
+                    </div>
+                </div>
+
+                <div class="impact-trigger-card" onclick="openImpactModal(4)">
+                    <div class="impact-card-front">
+                        <div class="impact-card-emoji">🏥</div>
+                        <h3 class="impact-card-title">Healing</h3>
+                    </div>
+                </div>
+
+                <div class="impact-trigger-card" onclick="openImpactModal(5)">
+                    <div class="impact-card-front">
+                        <div class="impact-card-emoji">👨‍👩‍👧‍👦</div>
+                        <h3 class="impact-card-title">Families</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Impact Modal -->
+            <div id="impactModal" class="impact-modal">
+                <div class="impact-modal-content">
+                    <div class="impact-modal-header">
+                        <div class="impact-modal-title">
+                            <div class="impact-modal-emoji" id="modalEmoji">🌱</div>
+                            <h2 id="modalTitle">Empowerment</h2>
+                        </div>
+                        <button class="close-impact-btn" onclick="closeImpactModal()">&times;</button>
+                    </div>
+                    
+                    <p id="modalDescription">Helping individuals identify their strengths and resources to make positive life changes and build self-sufficiency.</p>
+                    
+                    <div class="impact-stats">
+                        <h3>Key Points</h3>
+                        <ul id="modalStats">
+                            <li>Building self-confidence and self-worth</li>
+                            <li>Identifying personal strengths</li>
+                            <li>Creating action plans for success</li>
+                            <li>Fostering independence and agency</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why It Matters Section -->
+        <section id="why">
+            <h2>Why Social Work Matters</h2>
+            <div class="why-section">
+                <div class="why-content">
+                    <p>
+                        In a world filled with inequality and hardship, social work stands as a beacon of hope. Social workers are uniquely trained professionals who understand the complex interplay between individual circumstances and systemic barriers.
+                    </p>
+                    <p>
+                        They work not just to solve immediate problems, but to address root causes and create lasting change. From preventing child abuse to supporting elderly care, from managing mental health crises to rebuilding shattered lives, social workers make profound differences every single day.
+                    </p>
+                </div>
+                <div class="why-list">
+                    <ul>
+                        <li>Advocate for vulnerable populations</li>
+                        <li>Bridge gaps between people and resources</li>
+                        <li>Promote social justice and equality</li>
+                        <li>Support families and communities</li>
+                        <li>Prevent crises and build resilience</li>
+                        <li>Empower people to reach their potential</li>
+                        <li>Navigate complex systems and policies</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- QR Code Generator Section -->
+        <section id="qr">
+            <h2>Share the Message</h2>
+            <div class="qr-section">
+                <p style="font-size: 1.2rem; margin-bottom: 20px;">
+                    Create a custom QR code to share information about social work and connect people to resources.
+                </p>
+                
+                <div class="qr-container">
+                    <div class="qr-input-group">
+                        <label for="qr-text">What would you like to encode?</label>
+                        <input 
+                            type="text" 
+                            id="qr-text" 
+                            placeholder="Enter URL or text (e.g., https://example.com or +1-800-HELP-NOW)"
+                            value="https://www.socialworkers.org"
+                        >
+                        
+                        <label for="qr-description">Optional: Add a description</label>
+                        <textarea 
+                            id="qr-description" 
+                            placeholder="What is this QR code for? (optional)"
+                        ></textarea>
+                        
+                        <button class="btn-generate" onclick="generateQR()">Generate QR Code</button>
+                    </div>
+
+                    <div id="qr-result">
+                        <h3>Your QR Code</h3>
+                        <div id="qr-container" style="background: white; padding: 20px; border-radius: 8px;"></div>
+                        <p id="qr-text-display" style="font-size: 0.9rem; color: #666; margin-top: 10px;"></p>
+                        <button class="btn-download" onclick="downloadQR()">Download QR Code</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action Section -->
+        <section class="cta-section">
+            <h2>Be Part of the Change</h2>
+            <p style="font-size: 1.2rem; margin: 20px 0;">
+                Whether you're a social worker, student, or someone passionate about helping others, there are many ways to get involved and make a difference.
+            </p>
+            <button class="btn-cta" onclick="scrollToSection('#what')">Learn More</button>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Social Work Excellence. Building stronger communities, one person at a time.</p>
+    </footer>
+
+    <script>
+        // Impact Modal Data
+        const impactData = [
+            {
+                emoji: '🌱',
+                title: 'Empowerment',
+                description: 'Helping individuals identify their strengths and resources to make positive life changes and build self-sufficiency. Empowerment is about recognizing that every person has inherent strength and capability.',
+                stats: [
+                    'Building self-confidence and self-worth',
+                    'Identifying personal strengths and resources',
+                    'Creating personalized action plans for success',
+                    'Fostering independence and personal agency',
+                    'Supporting people to reach their full potential'
+                ]
+            },
+            {
+                emoji: '🤝',
+                title: 'Advocacy',
+                description: 'Speaking up for the voiceless and working to change policies and systems that perpetuate inequality and injustice. Social workers advocate at individual, community, and systemic levels.',
+                stats: [
+                    'Representing client needs and rights',
+                    'Challenging discriminatory policies',
+                    'Building coalitions for change',
+                    'Influencing legislation and regulations',
+                    'Giving voice to marginalized communities'
+                ]
+            },
+            {
+                emoji: '💪',
+                title: 'Resilience',
+                description: 'Building stronger communities and families by strengthening social connections and supporting people through crisis. Resilience is developed through supportive relationships and resources.',
+                stats: [
+                    'Strengthening family bonds and connections',
+                    'Building community networks',
+                    'Developing coping strategies',
+                    'Supporting recovery from trauma',
+                    'Creating protective environments'
+                ]
+            },
+            {
+                emoji: '🌍',
+                title: 'Justice',
+                description: 'Promoting equality and fair access to services and opportunities for all people, regardless of background. Social justice is a core value that guides all social work practice.',
+                stats: [
+                    'Addressing systemic inequality',
+                    'Promoting equitable resource distribution',
+                    'Fighting discrimination and prejudice',
+                    'Ensuring access to basic services',
+                    'Advocating for human rights'
+                ]
+            },
+            {
+                emoji: '🏥',
+                title: 'Healing',
+                description: 'Providing trauma-informed care and support for mental health, substance abuse, and emotional wellbeing recovery. Healing is a journey supported by compassionate professionals.',
+                stats: [
+                    'Providing mental health counseling',
+                    'Supporting addiction recovery',
+                    'Treating trauma and PTSD',
+                    'Promoting emotional wellness',
+                    'Facilitating holistic healing'
+                ]
+            },
+            {
+                emoji: '👨‍👩‍👧‍👦',
+                title: 'Families',
+                description: 'Supporting families to stay together while ensuring the safety and wellbeing of children and vulnerable members. Family-centered practice keeps loved ones connected.',
+                stats: [
+                    'Strengthening family relationships',
+                    'Protecting vulnerable family members',
+                    'Providing parenting support',
+                    'Preventing family separation',
+                    'Building family resilience'
+                ]
+            }
+        ];
+
+        function openImpactModal(index) {
+            const data = impactData[index];
+            document.getElementById('modalEmoji').textContent = data.emoji;
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalDescription').textContent = data.description;
+            
+            const statsList = document.getElementById('modalStats');
+            statsList.innerHTML = data.stats.map(stat => `<li>${stat}</li>`).join('');
+            
+            document.getElementById('impactModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeImpactModal() {
+            document.getElementById('impactModal').classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close impact modal when clicking outside
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('impactModal');
+            if (event.target === modal) {
+                closeImpactModal();
+            }
+        });
+
+        // Close impact modal with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeImpactModal();
+            }
+        });
+
+        // Modal Functions
+        function openRolesModal() {
+            const modal = document.getElementById('rolesModal');
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+
+        function closeRolesModal() {
+            const modal = document.getElementById('rolesModal');
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto'; // Re-enable scrolling
+        }
+
+        // Close modal when clicking outside of it
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('rolesModal');
+            if (event.target === modal) {
+                closeRolesModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeRolesModal();
+            }
+        });
+
+        function generateQR() {
+            const qrText = document.getElementById('qr-text').value.trim();
+            const qrDescription = document.getElementById('qr-description').value.trim();
+            
+            if (!qrText) {
+                alert('Please enter text or a URL to encode');
+                return;
+            }
+
+            // Clear previous QR code
+            document.getElementById('qr-container').innerHTML = '';
+            
+            // Generate new QR code
+            try {
+                new QRCode(document.getElementById('qr-container'), {
+                    text: qrText,
+                    width: 250,
+                    height: 250,
+                    colorDark: '#1f2937',
+                    colorLight: '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+
+                // Display description
+                const displayText = qrDescription ? `${qrDescription} • ${qrText}` : qrText;
+                document.getElementById('qr-text-display').textContent = displayText;
+
+                // Show result section
+                document.getElementById('qr-result').classList.add('show');
+
+                // Scroll to result
+                setTimeout(() => {
+                    document.getElementById('qr-result').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 100);
+            } catch (error) {
+                alert('Error generating QR code: ' + error.message);
+            }
+        }
+
+        function downloadQR() {
+            const canvas = document.querySelector('#qr-container canvas');
+            if (canvas) {
+                const link = document.createElement('a');
+                link.href = canvas.toDataURL('image/png');
+                link.download = 'social-work-qr-code.png';
+                link.click();
+            }
+        }
+
+        function scrollToSection(selector) {
+            const element = document.querySelector(selector);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Allow Enter key to generate QR code
+        document.getElementById('qr-text').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                generateQR();
+            }
+        });
+
+        // Auto-generate QR code on page load with default value
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                generateQR();
+            }, 500);
+        });
+    </script>
+</body>
+</html>
